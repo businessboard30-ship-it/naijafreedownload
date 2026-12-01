@@ -12,7 +12,8 @@
     "catalogue": "tsx scripts/catalogue-review.ts",
     "catalogue:validate": "tsx scripts/catalogue-review.ts validate",
     "seo": "tsx scripts/generate-seo.ts",
-    "prebuild": "npm run -s catalogue:validate && npm run -s seo"
+    "prebuild": "npm run -s catalogue:validate && npm run -s seo",
+    "sources": "tsx scripts/sources.ts"
   },
   "dependencies": {
     "react": "^18.3.1",

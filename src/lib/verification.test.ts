@@ -5,7 +5,7 @@ import { verificationProblems } from './verification';
 
 // Test fixtures only. Never shipped as catalogue data.
 const ver = (over: Record<string, unknown> = {}) => ({
-  rightsBasis: 'public-domain', officialUrl: 'https://archive.example/item', sourceStatus: 'verified',
+  rightsBasis: 'public-domain', rightsStatus: 'verified-public-domain', officialUrl: 'https://archive.example/item', sourceStatus: 'verified',
   reviewStatus: 'approved', reviewedBy: 'Reviewer', reviewedAt: '2026-02-03', ...over,
 });
 const release = (over: Record<string, unknown> = {}) => ({

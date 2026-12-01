@@ -6,6 +6,8 @@
  * quarantined (kept out of every public listing) and reported with reasons.
  */
 
+import { PUBLISHABLE_RIGHTS, RIGHTS_STATUSES, type RightsStatus } from './licences';
+
 export const RIGHTS_BASES = ['public-domain', 'licensed', 'official-artist-label', 'authorised-distributor'] as const;
 export type RightsBasis = (typeof RIGHTS_BASES)[number];
 
@@ -27,6 +29,10 @@ export interface Verification {
   rightsBasis: RightsBasis;
   /** Official page of the rights holder, label, archive or licensor for this work. */
   officialUrl: string;
+  /** Verified rights status. Only the verified-* and creator-permission statuses can be published. */
+  rightsStatus: RightsStatus;
+  /** Licence the source CLAIMED when the record was imported (a claim, not a verification). */
+  claimedLicenceUrl?: string;
   /** Has a reviewer confirmed the source and the rights claim? */
   sourceStatus: SourceStatus;
   /** Reviewer decision. Only `approved` is ever public. */
@@ -54,6 +60,12 @@ export function isHttpsUrl(value: unknown): value is string {
 export function hostOf(value: string): string {
   try { return new URL(value).hostname.toLowerCase().replace(/^www\./, ''); } catch { return ''; }
 }
+/** Same site = same last two host labels (upload.wikimedia.org and commons.wikimedia.org are the same site). */
+export function sameSite(a: string, b: string): boolean {
+  const ha = hostOf(a).split('.').slice(-2).join('.');
+  const hb = hostOf(b).split('.').slice(-2).join('.');
+  return !!ha && ha === hb;
+}
 
 const isIsoDate = (v: unknown): v is string => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) && !Number.isNaN(Date.parse(v));
 
@@ -61,7 +73,7 @@ const isIsoDate = (v: unknown): v is string => typeof v === 'string' && /^\d{4}-
  * Returns every reason the verification block cannot be published.
  * An empty array means the item is verified and approved.
  */
-export function verificationProblems(raw: unknown, downloadUrls: string[]): string[] {
+export function verificationProblems(raw: unknown, downloadUrls: string[], opts: { requireDownload?: boolean } = {}): string[] {
   const problems: string[] = [];
   if (!raw || typeof raw !== 'object') return ['verification block is missing'];
   const v = raw as Record<string, unknown>;
@@ -73,11 +85,13 @@ export function verificationProblems(raw: unknown, downloadUrls: string[]): stri
   if (!present(v.reviewedBy)) problems.push('reviewedBy is required');
   if (!isIsoDate(v.reviewedAt)) problems.push('reviewedAt must be a YYYY-MM-DD date');
 
-  if (downloadUrls.length === 0) problems.push('at least one download URL is required');
+  if (!(RIGHTS_STATUSES as readonly unknown[]).includes(v.rightsStatus)) problems.push('rightsStatus is required');
+  else if (!(PUBLISHABLE_RIGHTS as readonly unknown[]).includes(v.rightsStatus)) problems.push(`rightsStatus "${String(v.rightsStatus)}" cannot be published`);
+  if (opts.requireDownload !== false && downloadUrls.length === 0) problems.push('at least one download URL is required');
   for (const url of downloadUrls) {
     if (!isHttpsUrl(url)) { problems.push(`download URL is not https: ${String(url)}`); continue; }
     // A third-party host is never assumed to be authorised.
-    const sameHost = isHttpsUrl(v.officialUrl) && hostOf(url) === hostOf(v.officialUrl);
+    const sameHost = isHttpsUrl(v.officialUrl) && sameSite(url, v.officialUrl);
     if (!sameHost && !isHttpsUrl(v.authorisationEvidenceUrl)) {
       problems.push(`download host ${hostOf(url)} differs from the official source; authorisationEvidenceUrl is required`);
     }

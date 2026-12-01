@@ -1,0 +1,17 @@
+{
+  "sources": {
+    "internet-archive": {
+      "discovered": 0,
+      "imported": 0,
+      "lastSync": "2026-11-21T23:09:43.913Z",
+      "lastSuccess": null,
+      "failures": [
+        {
+          "at": "2026-11-21T23:09:43.914Z",
+          "error": "fetch failed"
+        }
+      ],
+      "history": []
+    }
+  }
+}

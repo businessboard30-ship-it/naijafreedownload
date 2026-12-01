@@ -10,7 +10,7 @@ const mk = (i: number, over: Partial<Release> = {}): Release => ({
   licence: { name: 'CC BY 4.0', url: 'https://creativecommons.org/licenses/by/4.0/' },
   source: { name: 'Fixture' }, downloadUrl: 'https://example.com/file',
   verification: {
-    rightsBasis: 'licensed', officialUrl: 'https://example.com/about', sourceStatus: 'verified',
+    rightsBasis: 'licensed', rightsStatus: 'verified-creative-commons', officialUrl: 'https://example.com/about', sourceStatus: 'verified',
     reviewStatus: 'approved', reviewedBy: 'Test reviewer', reviewedAt: '2026-01-01',
   },
   ...over,

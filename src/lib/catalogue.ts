@@ -7,6 +7,13 @@ export const CATEGORY_LABELS: Record<Category, string> = {
   independent: 'Independent creators',
   documentary: 'Documentaries',
   adult: '18+ / Adult',
+  tv: 'TV series',
+  animation: 'Animation',
+  educational: 'Educational films',
+  short: 'Short films',
+  classic: 'Classic cinema',
+  audiobook: 'Audiobooks',
+  podcast: 'Podcasts',
 };
 export type SortKey = 'newest' | 'oldest' | 'title' | 'size';
 export const SORT_LABELS: Record<SortKey, string> = {
@@ -39,7 +46,10 @@ export function releaseProblems(r: unknown): string[] {
   if (!x.source || !str(x.source.name)) p.push('original content source name is required');
   if (x.source && x.source.url !== undefined && !isHttpsUrl(x.source.url)) p.push('source.url must be https when given');
   if (!(x.cover === undefined || isHttpsUrl(x.cover) || (typeof x.cover === 'string' && x.cover.startsWith('/')))) p.push('cover must be https or a site path');
-  p.push(...verificationProblems(x.verification, [x.downloadUrl]));
+  if (x.downloadUrl !== undefined && !isHttpsUrl(x.downloadUrl)) p.push('downloadUrl must be https when given');
+  if (x.viewUrl !== undefined && !isHttpsUrl(x.viewUrl)) p.push('viewUrl must be https when given');
+  if (x.downloadUrl === undefined && x.viewUrl === undefined) p.push('a downloadUrl or a viewUrl is required');
+  p.push(...verificationProblems(x.verification, x.downloadUrl === undefined ? [] : [x.downloadUrl], { requireDownload: false }));
   return p;
 }
 

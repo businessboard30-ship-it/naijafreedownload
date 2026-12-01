@@ -1,0 +1,489 @@
+{
+  "sources": [
+    {
+      "id": "internet-archive",
+      "name": "Internet Archive",
+      "website": "https://archive.org",
+      "mediaTypes": [
+        "video",
+        "audio"
+      ],
+      "status": "failed-verification",
+      "enabled": false,
+      "requiresKey": false,
+      "downloadPermission": "per-item",
+      "playbackPermission": "per-item",
+      "usefulness": {
+        "score": 9,
+        "notes": "Real files, open API, no key. Licence is uploader-supplied so every item needs human review."
+      },
+      "importLimit": 25,
+      "evidence": "secondary",
+      "connector": "internet-archive",
+      "docsUrl": "https://archive.org/advancedsearch.php",
+      "searchEndpoint": "https://archive.org/advancedsearch.php",
+      "metadataEndpoint": "https://archive.org/metadata/{identifier}",
+      "formats": [
+        "MPEG4",
+        "h.264",
+        "Ogg Video"
+      ],
+      "rateLimit": "not published; client waits between calls",
+      "attribution": "Per item; uploader-supplied licence",
+      "syncSchedule": "manual"
+    },
+    {
+      "id": "wikimedia-commons",
+      "name": "Wikimedia Commons",
+      "website": "https://commons.wikimedia.org",
+      "mediaTypes": [
+        "video",
+        "audio",
+        "image"
+      ],
+      "status": "awaiting-live-verification",
+      "enabled": false,
+      "requiresKey": false,
+      "downloadPermission": "per-item",
+      "playbackPermission": "per-item",
+      "usefulness": {
+        "score": 7,
+        "notes": "Structured per-file licence. Mostly short clips."
+      },
+      "importLimit": 25,
+      "evidence": "secondary",
+      "connector": "wikimedia-commons",
+      "docsUrl": "https://commons.wikimedia.org/w/api.php",
+      "searchEndpoint": "https://commons.wikimedia.org/w/api.php?action=query&generator=search",
+      "metadataEndpoint": "prop=imageinfo&iiprop=extmetadata",
+      "formats": [
+        "WEBM",
+        "OGV",
+        "OGG"
+      ],
+      "rateLimit": "not checked; client waits between calls",
+      "attribution": "Required by most licences; stored with each record"
+    },
+    {
+      "id": "openverse",
+      "name": "Openverse",
+      "website": "https://openverse.org",
+      "mediaTypes": [
+        "audio",
+        "image"
+      ],
+      "status": "awaiting-live-verification",
+      "enabled": false,
+      "requiresKey": false,
+      "downloadPermission": "per-item",
+      "playbackPermission": "per-item",
+      "usefulness": {
+        "score": 6,
+        "notes": "Audio and images only (no video). Aggregates other sites, so re-verify at the origin."
+      },
+      "importLimit": 25,
+      "evidence": "verified-official-doc",
+      "connector": "openverse",
+      "docsUrl": "https://wordpress.github.io/openverse-api/",
+      "searchEndpoint": "https://api.openverse.org/v1/audio/",
+      "formats": [
+        "MP3",
+        "OGG"
+      ],
+      "rateLimit": "tiers standard/enhanced/exempt; numbers not checked",
+      "keyEnv": "OPENVERSE_TOKEN",
+      "attribution": "Provided per item"
+    },
+    {
+      "id": "library-of-congress",
+      "name": "Library of Congress",
+      "website": "https://www.loc.gov",
+      "mediaTypes": [
+        "film",
+        "audio",
+        "image",
+        "text"
+      ],
+      "status": "research-only",
+      "enabled": false,
+      "requiresKey": false,
+      "downloadPermission": "unknown",
+      "playbackPermission": "per-item",
+      "usefulness": {
+        "score": 7,
+        "notes": "No key. Rights advisory varies per item; confirm field names with live samples before connecting."
+      },
+      "importLimit": 25,
+      "evidence": "verified-official-doc",
+      "docsUrl": "https://www.loc.gov/apis/json-and-yaml/working-within-limits/",
+      "rateLimit": "20 requests/minute (verified); blocked 1 hour if exceeded"
+    },
+    {
+      "id": "europeana",
+      "name": "Europeana",
+      "website": "https://www.europeana.eu",
+      "mediaTypes": [
+        "video",
+        "audio",
+        "image",
+        "text"
+      ],
+      "status": "needs-api-key",
+      "enabled": false,
+      "requiresKey": true,
+      "downloadPermission": "per-item",
+      "playbackPermission": "per-item",
+      "usefulness": {
+        "score": 8,
+        "notes": "Metadata is CC0; media follows edm:rights per item. Strong for European audiovisual heritage."
+      },
+      "importLimit": 25,
+      "evidence": "verified-official-doc",
+      "docsUrl": "https://pro.europeana.eu/resources/apis/intro",
+      "keyEnv": "EUROPEANA_API_KEY",
+      "rateLimit": "no throttling stated (verified); pause between bulk calls"
+    },
+    {
+      "id": "jamendo",
+      "name": "Jamendo",
+      "website": "https://www.jamendo.com",
+      "mediaTypes": [
+        "music"
+      ],
+      "status": "needs-api-key",
+      "enabled": false,
+      "requiresKey": true,
+      "downloadPermission": "per-item",
+      "playbackPermission": "per-item",
+      "usefulness": {
+        "score": 6,
+        "notes": "Independent music with CC per track. Read the API terms (section 3.3) on commercial use first."
+      },
+      "importLimit": 25,
+      "evidence": "verified-official-doc",
+      "docsUrl": "https://developer.jamendo.com/v3.0/authentication",
+      "keyEnv": "JAMENDO_CLIENT_ID",
+      "rateLimit": "over 500,000 hits: contact Jamendo (verified)"
+    },
+    {
+      "id": "freesound",
+      "name": "Freesound",
+      "website": "https://freesound.org",
+      "mediaTypes": [
+        "sound effects"
+      ],
+      "status": "needs-api-key",
+      "enabled": false,
+      "requiresKey": true,
+      "downloadPermission": "per-item",
+      "playbackPermission": "per-item",
+      "usefulness": {
+        "score": 3,
+        "notes": "Sound effects only. Previews work without OAuth2."
+      },
+      "importLimit": 25,
+      "evidence": "verified-official-doc",
+      "docsUrl": "https://freesound.org/docs/api/overview.html",
+      "keyEnv": "FREESOUND_TOKEN",
+      "rateLimit": "60/min and 2,000/day; original downloads 30/min and 500/day and need OAuth2 (verified)"
+    },
+    {
+      "id": "peertube",
+      "name": "PeerTube (federated)",
+      "website": "https://joinpeertube.org",
+      "mediaTypes": [
+        "video"
+      ],
+      "status": "research-only",
+      "enabled": false,
+      "requiresKey": false,
+      "downloadPermission": "per-item",
+      "playbackPermission": "per-item",
+      "usefulness": {
+        "score": 6,
+        "notes": "Per-video licence field reported. Rights vary by instance. Needs live verification."
+      },
+      "importLimit": 25,
+      "evidence": "secondary",
+      "docsUrl": "https://docs.joinpeertube.org/api-rest-reference/api.html"
+    },
+    {
+      "id": "librivox",
+      "name": "LibriVox",
+      "website": "https://librivox.org",
+      "mediaTypes": [
+        "audiobooks"
+      ],
+      "status": "research-only",
+      "enabled": false,
+      "requiresKey": false,
+      "downloadPermission": "per-item",
+      "playbackPermission": "per-item",
+      "usefulness": {
+        "score": 6,
+        "notes": "Public-domain audiobooks. API details not checked."
+      },
+      "importLimit": 25,
+      "evidence": "secondary"
+    },
+    {
+      "id": "gutendex",
+      "name": "Project Gutenberg (Gutendex)",
+      "website": "https://gutendex.com",
+      "mediaTypes": [
+        "ebooks"
+      ],
+      "status": "not-recommended",
+      "enabled": false,
+      "requiresKey": false,
+      "downloadPermission": "per-item",
+      "playbackPermission": "per-item",
+      "usefulness": {
+        "score": 1,
+        "notes": "Text only, not audio or video. Its README recommends running your own server."
+      },
+      "importLimit": 25,
+      "evidence": "verified-official-doc",
+      "docsUrl": "https://github.com/garethbjohnson/gutendex"
+    },
+    {
+      "id": "nasa-images",
+      "name": "NASA Images",
+      "website": "https://images.nasa.gov",
+      "mediaTypes": [
+        "image",
+        "video",
+        "audio"
+      ],
+      "status": "research-only",
+      "enabled": false,
+      "requiresKey": false,
+      "downloadPermission": "per-item",
+      "playbackPermission": "per-item",
+      "usefulness": {
+        "score": 6,
+        "notes": "Generally public domain with exceptions (logos, third-party material, identifiable people). API key rules not checked."
+      },
+      "importLimit": 25,
+      "evidence": "verified-official-doc",
+      "docsUrl": "https://images.nasa.gov/docs/images.nasa.gov_api_docs.pdf"
+    },
+    {
+      "id": "nara-catalog",
+      "name": "US National Archives Catalog",
+      "website": "https://catalog.archives.gov",
+      "mediaTypes": [
+        "records",
+        "film"
+      ],
+      "status": "not-recommended",
+      "enabled": false,
+      "requiresKey": true,
+      "downloadPermission": "unknown",
+      "playbackPermission": "per-item",
+      "usefulness": {
+        "score": 2,
+        "notes": "Terms forbid caching, storing or bulk-downloading API content. Link out only."
+      },
+      "importLimit": 25,
+      "evidence": "verified-official-doc",
+      "docsUrl": "https://www.archives.gov/research/catalog/help/api",
+      "rateLimit": "10,000 queries/month per key (verified)"
+    },
+    {
+      "id": "blender-open-movies",
+      "name": "Blender open movies",
+      "website": "https://mango.blender.org",
+      "mediaTypes": [
+        "animation"
+      ],
+      "status": "research-only",
+      "enabled": false,
+      "requiresKey": false,
+      "downloadPermission": "per-item",
+      "playbackPermission": "per-item",
+      "usefulness": {
+        "score": 5,
+        "notes": "Tears of Steel is CC BY 3.0 (verified). Add titles by hand as reviewed entries."
+      },
+      "importLimit": 25,
+      "evidence": "verified-official-doc"
+    },
+    {
+      "id": "pexels",
+      "name": "Pexels",
+      "website": "https://www.pexels.com/api/",
+      "mediaTypes": [
+        "stock video"
+      ],
+      "status": "not-recommended",
+      "enabled": false,
+      "requiresKey": true,
+      "downloadPermission": "per-item",
+      "playbackPermission": "per-item",
+      "usefulness": {
+        "score": 1,
+        "notes": "Stock clips, not films. Terms bar replicating core Pexels functionality."
+      },
+      "importLimit": 25,
+      "evidence": "verified-official-doc",
+      "rateLimit": "200/hour, 20,000/month (verified)"
+    },
+    {
+      "id": "pixabay",
+      "name": "Pixabay",
+      "website": "https://pixabay.com/api/docs/",
+      "mediaTypes": [
+        "stock video"
+      ],
+      "status": "not-recommended",
+      "enabled": false,
+      "requiresKey": true,
+      "downloadPermission": "per-item",
+      "playbackPermission": "per-item",
+      "usefulness": {
+        "score": 1,
+        "notes": "Hotlinking and mass downloads are not allowed (verified)."
+      },
+      "importLimit": 25,
+      "evidence": "verified-official-doc",
+      "rateLimit": "100 requests/60 s (verified)"
+    },
+    {
+      "id": "vimeo",
+      "name": "Vimeo (CC-licensed uploads)",
+      "website": "https://vimeo.com",
+      "mediaTypes": [
+        "video"
+      ],
+      "status": "link-only",
+      "enabled": false,
+      "requiresKey": true,
+      "downloadPermission": "none",
+      "playbackPermission": "embed-only",
+      "usefulness": {
+        "score": 3,
+        "notes": "Uploader sets the CC licence; Vimeo does not guarantee the rights (verified). Link or embed only."
+      },
+      "importLimit": 25,
+      "evidence": "verified-official-doc"
+    },
+    {
+      "id": "youtube",
+      "name": "YouTube (CC-licensed uploads)",
+      "website": "https://www.youtube.com",
+      "mediaTypes": [
+        "video"
+      ],
+      "status": "link-only",
+      "enabled": false,
+      "requiresKey": true,
+      "downloadPermission": "none",
+      "playbackPermission": "embed-only",
+      "usefulness": {
+        "score": 3,
+        "notes": "Official embed or link only. Never download."
+      },
+      "importLimit": 25,
+      "evidence": "verified-official-doc",
+      "docsUrl": "https://developers.google.com/youtube/v3/getting-started",
+      "rateLimit": "10,000 units/day default; 100 search calls/day (verified)"
+    },
+    {
+      "id": "nfb-canada",
+      "name": "National Film Board of Canada",
+      "website": "https://www.nfb.ca",
+      "mediaTypes": [
+        "film"
+      ],
+      "status": "research-only",
+      "enabled": false,
+      "requiresKey": false,
+      "downloadPermission": "unknown",
+      "playbackPermission": "unknown",
+      "usefulness": {
+        "score": 4,
+        "notes": "No public API or reuse terms found. Official viewing links only."
+      },
+      "importLimit": 25,
+      "evidence": "not-checked"
+    },
+    {
+      "id": "bfi",
+      "name": "British Film Institute",
+      "website": "https://www.bfi.org.uk",
+      "mediaTypes": [
+        "film"
+      ],
+      "status": "research-only",
+      "enabled": false,
+      "requiresKey": false,
+      "downloadPermission": "unknown",
+      "playbackPermission": "unknown",
+      "usefulness": {
+        "score": 3,
+        "notes": "Streaming service; no public API or reuse terms found."
+      },
+      "importLimit": 25,
+      "evidence": "not-checked"
+    },
+    {
+      "id": "prelinger",
+      "name": "Prelinger Archives",
+      "website": "https://archive.org/details/prelinger",
+      "mediaTypes": [
+        "film"
+      ],
+      "status": "research-only",
+      "enabled": false,
+      "requiresKey": false,
+      "downloadPermission": "per-item",
+      "playbackPermission": "per-item",
+      "usefulness": {
+        "score": 8,
+        "notes": "Reuse follows the CC licence on each item (verified). Imported through the Internet Archive connector."
+      },
+      "importLimit": 25,
+      "evidence": "verified-official-doc",
+      "docsUrl": "https://help.archive.org/help/prelinger-archive/"
+    },
+    {
+      "id": "musopen",
+      "name": "Musopen",
+      "website": "https://musopen.org",
+      "mediaTypes": [
+        "music"
+      ],
+      "status": "research-only",
+      "enabled": false,
+      "requiresKey": false,
+      "downloadPermission": "per-item",
+      "playbackPermission": "per-item",
+      "usefulness": {
+        "score": 3,
+        "notes": "Says it cannot guarantee uploads are public domain (verified). No API found."
+      },
+      "importLimit": 25,
+      "evidence": "verified-official-doc"
+    },
+    {
+      "id": "free-music-archive",
+      "name": "Free Music Archive",
+      "website": "https://freemusicarchive.org",
+      "mediaTypes": [
+        "music"
+      ],
+      "status": "research-only",
+      "enabled": false,
+      "requiresKey": false,
+      "downloadPermission": "per-item",
+      "playbackPermission": "per-item",
+      "usefulness": {
+        "score": 3,
+        "notes": "Not checked."
+      },
+      "importLimit": 25,
+      "evidence": "not-checked"
+    }
+  ]
+}

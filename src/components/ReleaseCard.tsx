@@ -19,9 +19,10 @@ export default function ReleaseCard({ r }: { r: Release }) {
           <div><dt>Licence</dt><dd><a href={r.licence.url} target="_blank" rel="noopener noreferrer">{r.licence.name}</a></dd></div>
           <div><dt>Source</dt><dd>{r.source.url ? <a href={r.source.url} target="_blank" rel="noopener noreferrer">{r.source.name}</a> : r.source.name}</dd></div>
         </dl>
-        <a className="btn btn-primary" href={r.downloadUrl} target="_blank" rel="noopener noreferrer">
-          Download {r.format}<span className="sr-only"> for {r.title}</span>
-        </a>
+        {r.attribution && <p className="muted small">{r.attribution}</p>}
+        {r.downloadUrl
+          ? <a className="btn btn-primary" href={r.downloadUrl} target="_blank" rel="noopener noreferrer">Download {r.format}<span className="sr-only"> for {r.title}</span></a>
+          : r.viewUrl && <a className="btn" href={r.viewUrl} target="_blank" rel="noopener noreferrer">View or listen at the source<span className="sr-only"> for {r.title}</span></a>}
       </div>
     </article>
   );
